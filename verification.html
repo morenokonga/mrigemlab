@@ -1,32 +1,64 @@
-﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Verification Report | MRI</title><link rel="stylesheet" href="style.css"></head>
-<body id="home"><header><div class="wrap bar"><a class="brand" href="index.html#home"><img src="assets/logo.png" alt="MRI — Mineral &amp; Gems Report of Indonesia"></a>
-<nav aria-label="Main navigation"><a href="index.html#home">Home</a><button data-open="about">About</button><details><summary>Reports</summary><div><a href="verification.html">Verification Report</a><button data-open="clarity">Clarity Grade</button></div></details><a href="index.html#lab">Lab</a></nav></div></header>
-<main class="lookup wrap"><p class="label">Mineral &amp; Gems Report of Indonesia</p>
-<h1>Verification Report</h1>
-<p>Enter a report number or gemstone name to view the report.</p>
-<form id="search" role="search" novalidate><label for="query">Report number or gemstone name</label><div><input type="search" id="query" placeholder="e.g. Tanzanite" required maxlength="80"><button>Search</button></div></form>
-
-<section id="result" aria-live="polite"></section></main>
-<footer><div class="wrap bar"><a class="brand" href="index.html#home"><img src="assets/logo.png" alt="MRI — Mineral &amp; Gems Report of Indonesia"></a><address>Jakarta Gems Center Level 1, AKS 139 &amp; 150.<br>Jalan Bekasi Barat, East Jakarta 13350</address></div></footer>
-<dialog><form method="dialog"><button aria-label="Close">×</button></form><article></article></dialog>
-<template id="about"><div lang="en"><h2>About Mrigemlab Gemstone Laboratory</h2>
-<p>The Mrigemlab Gemstone Laboratory was established in 2022. In 2024, Maulana Yusuf, the founder of WGL Indonesia, acquired the laboratory.</p>
-<p>Mrigemlab employs expert gemologists trained at respected international and regional institutions, including the following.</p>
-<p><b>AIGS (Asian Institute of Gemological Sciences)</b><br>A leading gemological institution and laboratory in Bangkok, Thailand, renowned for its expertise in colored stones.</p>
-<p><b>IGS (International Gem Society)</b><br>A global organization providing education, resources, and training for gem enthusiasts and industry professionals worldwide.</p>
-<p><b>IGP (Institute Gemology Paramita)</b><br>Founded in 1989, IGP is recognized as one of Indonesia’s first gemological institutions. It provides comprehensive training in diamonds, gemstones, and jewelry design.</p></div></template>
-<template id="member"><h2>MRI membership</h2><p>Join MRI for Rp 100,000 to receive member rates throughout the year. See the pricing table for fees, including jewelry reports and diamond grading reports.</p><p>Updated rates apply from 1 June 2026.</p></template>
-<template id="clarity"><div lang="en"><p class="label">Gemstone Grading Standard</p><h2>Clarity Grade Definitions</h2><p>Clarity grade describes the presence of inclusions or blemishes in a gemstone viewed in the face-up position.</p>
-<table><thead><tr><th>Clarity Grade</th><th>Description (Face-Up Position)</th></tr></thead><tbody><tr><th scope="row">Clean</th><td>No inclusions or blemishes are visible to the naked eye or through a loupe.</td></tr><tr><th scope="row">Lightly Inclusion</th><td>Inclusions are difficult to see with the naked eye and have no effect on the stone’s transparency or appearance.</td></tr><tr><th scope="row">Moderately Inclusion</th><td>Inclusions are easily visible to the naked eye and have a minor effect on the stone’s transparency and appearance.</td></tr><tr><th scope="row">Highly Inclusion</th><td>Inclusions are very easily visible to the naked eye and have a distinct effect on the stone’s transparency and appearance.</td></tr><tr><th scope="row">Heavily Inclusion</th><td>Inclusions are extremely easy to see and have a significant effect on the stone’s appearance.</td></tr></tbody></table>
-<h3>Clarity Grade Summary</h3><ul><li><b>Clean</b> — No visible inclusions, even under a loupe.</li><li><b>Lightly Inclusion</b> — Difficult to see, with no effect on appearance.</li><li><b>Moderately Inclusion</b> — Easily visible, with a minor effect on transparency.</li><li><b>Highly Inclusion</b> — Very easily visible, with a distinct effect on transparency.</li><li><b>Heavily Inclusion</b> — Extremely visible, with a significant effect on appearance.</li></ul></div></template>
-<script src="app.js"></script></body></html>
-
-
-
-
-
-
-
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Verification | MRI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#202124;background:white;font:16px/1.45 Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+header,footer{background:#033049;text-align:center;color:white}
+header{padding:clamp(12px,3.7vw,22px) 0}
+img{display:block;margin:auto}
+header img,footer img{clip-path:inset(3% 2.5%)}header img{width:min(64%,260px)}
+main{width:min(82%,560px);margin:0 auto;flex:1;padding:clamp(23px,6vw,36px) 0 30px}
+h1{text-align:center;font:bold clamp(16px,4.2vw,21px)/1.3 Arial;margin:0 0 clamp(36px,10vw,48px)}
+form{margin:20px 0 48px}
+form div{display:flex;margin-top:10px}
+input,button{font:inherit;padding:11px;border:1px solid #033049}
+input{min-width:0;flex:1}
+button{background:#033049;color:white;cursor:pointer}
+a{color:inherit}
+#result{font:clamp(15px,4.2vw,19px)/1.48 "Times New Roman",serif}
+section+section{border-top:1px solid #aaa;margin-top:36px;padding-top:36px}
+.meta{display:grid;grid-template-columns:56% 44%;padding:0 2.4% 8px;row-gap:15px;border-bottom:1px dashed #222}
+.meta :nth-child(even){text-align:right}
+.meta span{overflow-wrap:anywhere}
+.meta span:nth-child(3){font-size:min(4.1vw,19px);letter-spacing:-.015em}
+.stone{width:38%;max-width:158px;aspect-ratio:1;object-fit:contain;margin:6px auto 15px}
+h2{text-align:center;text-transform:uppercase;font-size:1em;line-height:1.3;margin:0 0 9px}
+h2 small{display:block;font-size:.86em}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font:inherit}
+th,td{padding:7px 2.4%;text-align:left;font-weight:400;vertical-align:top;overflow-wrap:anywhere}
+th{width:56%}
+tr:nth-child(odd){background:#e5e5e5}
+.sample{text-align:center;font:bold 12px Arial;letter-spacing:1px;text-transform:uppercase}
+footer{padding:20px 12px 28px;font:bold clamp(11px,2.9vw,14px)/1.6 Arial}
+footer img{width:140px;margin-bottom:11px}
+address{font-style:normal}
+footer a{display:block;width:fit-content;margin:6px auto 0;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:365px){main{width:88%}.meta{grid-template-columns:54% 46%}th{width:51%}}
+@media print{form,footer a:last-child{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="index.html"><img src="assets/logo.png" alt="MRI — Mineral &amp; Gems Report of Indonesia"></a></header>
+<main>
+<h1>REPORT VERIFICATION</h1>
+<form id="search" role="search" novalidate>
+<label for="query">Report number or gemstone name</label>
+<div><input type="search" id="query" placeholder="e.g. Tanzanite" required maxlength="80"><button>Search</button></div>
+</form>
+<div id="result" aria-live="polite"></div>
+</main>
+<footer>
+<a href="index.html"><img src="assets/logo.png" alt="MRI home"></a>
+<address>Jakarta Gems Center Level 1, AKS 139 &amp; 150<br>Jalan Bekasi Barat, East Jakarta 13350</address>
+<a href="index.html">mrigemlab.vercel.app</a>
+<a href="verification.html" id="again" hidden style="display:none">Search another report</a>
+</footer>
+<script src="app.js?v=report2"></script>
+</body>
+</html>
 

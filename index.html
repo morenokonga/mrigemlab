@@ -6,9 +6,27 @@
 <title>MRI Lab</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSIjZjhhMTNlIj48cGF0aCBkPSJNNSAyM2gzYTEyIDEyIDAgMCAwIDE4IDEydjhsLTExIDEwdjI3bDUgNXYyMEg1ek0xMCAyM2g2djZoNXYtNmg2YTguNSA4LjUgMCAwIDEtMTcgMHpNMjkgMjNoMTVsNSA1di01aDV2MTFsNSA1LTMgMyA1IDUtMyAzLTUtNS0zIDMgNCA0LTMgMy02LTYtNCAyLTEzLTEzeiIvPjxwYXRoIGQ9Ik0zMiA3NyA1OSA1NCA1NiA4MHpNMzEgODBsMjMgMy0yMyAxOXpNMzQgMTA1bDI0LTIxIDU3IDIxek02MSA4MGwzLTI4IDI4LTJ6TTYyIDgybDMzLTMxIDI1IDUyek02NSA0OGwyNS0yNCA0IDIyek05NCAyMmgyNkw5OCA0NHpNOTkgNDhsMjQtMjN2NzV6Ii8+PC9zdmc+">
 <link rel="stylesheet" href="style.css">
+<style>
+.masthead .bar{justify-content:center;min-height:0;padding:clamp(12px,1.2vw,17px) 0}
+.masthead .brand img{width:min(64vw,350px);max-width:none;max-height:none;clip-path:inset(2% 2%)}
+.hero:before{background:rgba(0,6,12,.46)}
+.primary{position:relative;z-index:5;justify-content:center;margin:auto;width:94%;max-width:none;gap:clamp(32px,4.2vw,80px);padding-top:clamp(42px,4.9vw,93px);color:#b5b5b5;font:700 clamp(16px,1.2vw,22px)/1.5 Arial,sans-serif}
+.primary>a,.primary>button,.primary summary{text-transform:uppercase;white-space:nowrap;padding:6px 0;text-shadow:0 1px 4px #000}
+.primary>a:hover,.primary>button:hover,.primary summary:hover,.primary details[open] summary{color:white}
+.primary summary:after{width:0;height:0;border:5px solid transparent;border-top-color:currentColor;border-bottom:none;transform:none;margin:0 0 .23em .48em}
+.primary details[open] summary:after{transform:rotate(180deg)}
+.primary details div{top:calc(100% + 6px);right:50%;transform:translateX(50%);font:normal 15px/1.5 Arial,sans-serif}
+@media(max-width:650px){
+.primary{width:90%;justify-content:space-between;gap:0;font-size:clamp(12px,3.6vw,16px);padding-top:34px}
+.primary details div{right:-32px;transform:none}
+.hero:before{background:rgba(0,6,12,.58)}
+}
+</style>
 </head>
-<body id="home"><main><section class="hero"><header><div class="wrap bar"><a class="brand" href="#home"><img src="assets/logo.png" alt="MRI — Mineral &amp; Gems Report of Indonesia"></a>
-<nav aria-label="Main navigation"><a href="#home">Home</a><button data-open="about">About</button><details><summary>Reports</summary><div><a href="verification.html">Verification Report</a><button data-open="clarity">Clarity Grade</button></div></details><a href="#lab">Lab</a></nav></div></header>
+<body id="home"><header class="masthead"><div class="wrap bar"><a class="brand" href="#home"><img src="assets/logo.png" alt="MRI — Mineral &amp; Gems Report of Indonesia"></a>
+</div></header>
+<main><section class="hero">
+<nav class="primary" aria-label="Main navigation"><a href="#home">Home</a><button data-open="about">About</button><details><summary>Reports</summary><div><a href="verification.html">Verification Report</a><button data-open="clarity">Clarity Grade</button></div></details><a href="#lab">Lab</a></nav>
 <div class="wrap"><div class="intro"><div><p class="label">Mineral &amp; Gems Report of Indonesia</p><h1>Gemstone Testing<br>Laboratory</h1><a class="link" href="#harga">View pricing &nbsp; ↓</a></div>
 <div class="samples"><button class="paper cert"><img src="assets/certificate.png" alt="Enlarge blue sapphire certificate"></button><button class="paper memo"><img src="assets/memo.png" alt="Enlarge emerald memo"></button></div></div>
 <section id="harga"><h2>Testing fees</h2><table aria-label="Testing fees"><thead><tr><th>Service</th><th>Regular</th><th>Member</th></tr></thead><tbody>

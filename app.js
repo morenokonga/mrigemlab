@@ -29,7 +29,7 @@ const reports = [
   ['MRI261014-165368','Natural Red Spinel','spinel merah',null,'Orangy Red','7.74 ct','10.12 × 8.10 × 5.63 mm','8 Mohs','Myanmar (Burma)','Unheated','red-spinel','Rectangle Octagon Step Cut','14 OCTOBER 2026'],
   ['MRI251116-135348','Natural Green Sapphire','safir hijau','Corundum','Yellowish - Green','7.69 ct','12.02 × 9.93 × 5.67 mm','9 Mohs','Sri Lanka','(H)Be - Beryllium','green-sapphire','Oval Mix Cut','16 NOVEMBER 2025'],
   ['MRI260613-162295','Natural Pink Sapphire','safir merah muda','Corundum','Pink','4.22 ct','10.25 × 7.98 × 5.82 mm','9 Mohs','Sri Lanka','Heated','pink-sapphire','Oval Step Cut','13 JUNE 2026'],
-  ['MRI270102-123541','Natural Alexandrite','alexandrite','Chrysoberyl','Bluish-Green to Purple','4.45 ct','10.87 × 8.48 × 4.67 mm','8 Mohs','Brazil','Heated','alexandrite','Oval Mix Cut','02 JANUARY 2027']
+  ['MRI270102-123541','Natural Alexandrite','alexandrite','Chrysoberyl','Bluish-Green to Violetish-Red','4.45 ct','10.87 × 8.48 × 4.67 mm','8 Mohs','Brazil','Untreated','alexandrite','Oval Mix Cut','02 JANUARY 2027']
 ];
 const form = document.querySelector('#search');
 if (form) {

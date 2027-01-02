@@ -56,6 +56,7 @@ footer a:hover{text-decoration:underline}
 }
 @media screen and (max-height:320px){footer{position:static}}
 @media print{form,footer a:last-child{display:none}section{break-inside:avoid}}
+.report-qr{display:grid;justify-items:center;gap:4px;margin:12px auto 0;font:12px Arial,sans-serif;text-align:center}.report-qr svg{width:120px;height:120px;display:block}
 </style>
 </head>
 <body>
@@ -74,6 +75,7 @@ footer a:hover{text-decoration:underline}
 <a href="index.html">mrigemlab.vercel.app</a>
 <a href="verification.html" id="again" hidden style="display:none">Search another report</a>
 </footer>
+<script src="qrcode.js"></script>
 <script src="app.js?v=report2"></script>
 </body>
 </html>

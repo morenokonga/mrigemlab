@@ -1,4 +1,4 @@
-﻿const menu = document.querySelector('details');
+const menu = document.querySelector('details');
 const modal = document.querySelector('dialog');
 if (modal && menu) {
 const article = modal.querySelector('article');
@@ -49,6 +49,10 @@ if (form) {
       const fields = {Dimension:size,Weight:weight.replace(/ ct$/, ' Carats'),Color:color,'Shape & Cut':cut,Hardness:hardness,Comment:comment,Origin:origin};
       const rows = Object.entries(fields).map(([key,value]) =>
         '<tr><th scope="row">'+key+'</th><td>'+value+'</td></tr>').join('');
+      const qr = qrcode(0, 'M');
+      qr.addData(location.origin + '/verification.html?report=' + encodeURIComponent(id));
+      qr.make();
+      const qrSvg = qr.createSvgTag({cellSize:4,margin:4,alt:'QR verification for '+id,title:'MRI report verification'});
       result.insertAdjacentHTML('beforeend', `<section>
         ${sample ? '<p class="sample">Sample report · Demo</p>' : ''}
         <div class="meta"><b>MRI REPORT<br>NUMBER</b><b>DATE OF<br>ISSUE</b>
@@ -56,6 +60,7 @@ if (form) {
         <img class="stone" src="${imageSrc}" alt="${name} — ${cut}">
         <h2>${name}${species ? '<small>('+species+')</small>' : ''}</h2>
         <table aria-label="${name}"><tbody>${rows}</tbody></table>
+        <div class="report-qr"><span>Scan to verify</span>${qrSvg}</div>
       </section>`);
 
 
